@@ -1,0 +1,222 @@
+---
+import Moon from "../assets/icons/moon.svg";
+import Sun from "../assets/icons/sun.svg";
+---
+
+<button
+  data-theme-toggle
+  type="button"
+  aria-label="Tema claro"
+  aria-pressed="false"
+  hidden
+  class="group inline-grid size-11 shrink-0 place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:border-ink/60 hover:bg-ink/5"
+>
+  <Sun aria-hidden="true" class="size-5 group-aria-pressed:hidden" />
+  <Moon aria-hidden="true" class="hidden size-5 group-aria-pressed:block" />
+</button>
+
+<svg
+  width="0"
+  height="0"
+  aria-hidden="true"
+  class="absolute pointer-events-none"
+>
+  <defs>
+    <filter
+      id="ink-absorption"
+      x="0"
+      y="0"
+      width="100%"
+      height="100%"
+      color-interpolation-filters="sRGB"
+    >
+      <feColorMatrix id="ink-level" type="matrix">
+        <animate
+          id="ink-travel"
+          attributeName="values"
+          begin="indefinite"
+          dur="1.6s"
+          calcMode="spline"
+          keyTimes="0;1"
+          keySplines=".34 .04 .60 .97"
+        />
+      </feColorMatrix>
+    </filter>
+    <mask
+      id="ink-reveal"
+      maskContentUnits="objectBoundingBox"
+      style="mask-type:alpha"
+    >
+      <image
+        id="ink-field"
+        width="1"
+        height="1"
+        preserveAspectRatio="none"
+        filter="url(#ink-absorption)"
+      />
+    </mask>
+  </defs>
+</svg>
+
+<script>
+  import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
+  import { preparePaper, wettingMatrix } from "../scripts/ink-transition";
+
+  const root = document.documentElement;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const canAnimate =
+    typeof document.startViewTransition === "function" &&
+    typeof OffscreenCanvas !== "undefined" &&
+    typeof Worker !== "undefined";
+  let busy = false;
+  let generation = 0;
+  let transition: ViewTransition | undefined;
+  function syncButton(page: Document, light: boolean) {
+    const button = page.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+    if (button) {
+      button.setAttribute("aria-pressed", String(light));
+      button.hidden = false;
+    }
+  }
+
+  function setTheme(light: boolean) {
+    const theme = light ? "light" : "dark";
+    root.dataset.theme = theme;
+    syncButton(document, light);
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // The choice still applies to this page when storage is unavailable.
+    }
+  }
+
+  syncButton(document, root.dataset.theme === "light");
+
+  // Keep the chosen palette on the incoming document before Astro swaps it in.
+  document.addEventListener("astro:before-swap", (event) => {
+    const { newDocument } = event as TransitionBeforeSwapEvent;
+    const theme = root.dataset.theme ?? "dark";
+    newDocument.documentElement.dataset.theme = theme;
+    syncButton(newDocument, theme === "light");
+  });
+
+  function interrupt() {
+    generation++;
+    transition?.skipTransition();
+  }
+  document.addEventListener("astro:before-preparation", interrupt);
+  window.addEventListener("resize", interrupt);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) interrupt();
+  });
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) interrupt();
+  });
+
+  // Prepare the field after initial paint. A click can reuse work in progress.
+  function warmPaper() {
+    const button = document.querySelector("[data-theme-toggle]");
+    if (button && canAnimate && !reducedMotion.matches)
+      void preparePaper(button).catch(() => {});
+  }
+  if (typeof requestIdleCallback === "function") {
+    requestIdleCallback(warmPaper, { timeout: 1200 });
+  } else {
+    requestAnimationFrame(warmPaper);
+  }
+
+  document.addEventListener("click", async (event) => {
+    if (busy || !(event.target instanceof Element)) return;
+    const button = event.target.closest("[data-theme-toggle]");
+    if (!button) return;
+    const light = root.dataset.theme !== "light";
+    const token = generation;
+    busy = true;
+
+    try {
+      const field =
+        canAnimate &&
+        !reducedMotion.matches &&
+        !root.hasAttribute("data-astro-transition")
+          ? await preparePaper(button)
+          : null;
+      if (!field || generation !== token) {
+        root.setAttribute("data-theme-changing", "");
+        setTheme(light);
+        return;
+      }
+      document.getElementById("ink-field")!.setAttribute("href", field);
+      const transfer = document.getElementById("ink-level")!;
+      const travel = document.querySelector<SVGAnimateElement>("#ink-travel")!;
+      const dry = wettingMatrix(-0.02);
+      const soaked = wettingMatrix(1.02);
+      transfer.setAttribute("values", dry);
+      travel.setAttribute("values", dry + ";" + soaked);
+      root.style.setProperty(
+        "--ink-hold",
+        `${travel.getSimpleDuration() + 0.05}s`,
+      );
+      root.setAttribute("data-theme-transition", "");
+      const active = document.startViewTransition(() => setTheme(light));
+      transition = active;
+      await active.ready.then(
+        () => {
+          travel.beginElement();
+          // The final value also holds if the last display refresh is delayed.
+          transfer.setAttribute("values", soaked);
+        },
+        () => {},
+      );
+      await active.finished;
+    } catch {
+      setTheme(light);
+    } finally {
+      root.style.removeProperty("--ink-hold");
+      root.removeAttribute("data-theme-transition");
+      requestAnimationFrame(() => root.removeAttribute("data-theme-changing"));
+      transition = undefined;
+      busy = false;
+    }
+  });
+</script>
+
+<style is:global>
+  html:is([data-theme-transition], [data-theme-changing]) * {
+    transition-duration: 0s !important;
+  }
+
+  /* Capture the whole viewport as one layer instead of Astro's navigation layers. */
+  html[data-theme-transition] {
+    view-transition-name: root;
+  }
+
+  html[data-theme-transition] #conteudo {
+    view-transition-name: none;
+  }
+
+  html[data-theme-transition]::view-transition {
+    pointer-events: none;
+  }
+
+  html[data-theme-transition]::view-transition-group(root),
+  html[data-theme-transition]::view-transition-old(root),
+  html[data-theme-transition]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  html[data-theme-transition]::view-transition-new(root) {
+    mask-image: url("#ink-reveal");
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    animation: ink-hold var(--ink-hold) linear both;
+  }
+
+  /* Keep the snapshot pair alive while wetting advances. */
+  @keyframes ink-hold {
+    from,
+    to {
+      opacity: 1;
+    }
+  }
+</style>

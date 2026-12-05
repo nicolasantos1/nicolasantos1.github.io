@@ -2,13 +2,13 @@
 import { site } from "../data/site";
 ---
 
-<footer class="border-t border-white/8">
-  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+<footer class="border-t border-ink/8">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-8">
     <p>
       {site.name} © {new Date().getFullYear()} · Desenvolvido por{" "}
       <a
         href={site.organization.url}
-        class="rounded-sm transition hover:text-teal-200"
+        class="rounded-sm transition hover:text-ink"
       >
         {site.organization.name}
       </a>
@@ -18,11 +18,11 @@ import { site } from "../data/site";
         href={site.github}
         target="_blank"
         rel="noreferrer"
-        class="transition hover:text-teal-200"
+        class="transition hover:text-ink"
       >
         GitHub
       </a>
-      <a href={`mailto:${site.email}`} class="transition hover:text-teal-200">
+      <a href={`mailto:${site.email}`} class="transition hover:text-ink">
         E-mail
       </a>
     </div>

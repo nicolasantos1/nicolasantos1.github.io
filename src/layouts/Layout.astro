@@ -34,6 +34,15 @@ const socialImageAlt = `Logo de ${site.name}`;
 <html lang="pt-BR" transition:animate="none">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch {
+        // The default theme still works when storage is unavailable.
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
@@ -69,13 +78,13 @@ const socialImageAlt = `Logo de ${site.name}`;
   <body>
     <a
       href="#conteudo"
-      class="fixed left-4 top-4 z-[60] -translate-y-20 rounded-full bg-white px-4 py-2 font-semibold text-slate-950 transition focus:translate-y-0"
+      class="fixed left-4 top-4 z-60 -translate-y-20 rounded-full bg-ink px-4 py-2 font-semibold text-background transition focus:translate-y-0"
     >
       Ir para o conteúdo
     </a>
     <div
       aria-hidden="true"
-      class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_0%,rgba(94,234,212,0.06),transparent_50%)]"
+      class="page-glow pointer-events-none fixed inset-0 -z-10"
     ></div>
     <SiteHeader />
     <main

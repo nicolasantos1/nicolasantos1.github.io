@@ -8,7 +8,7 @@ const { email } = Astro.props;
 <button
   data-copy-email={email}
   type="button"
-  class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-teal-300/40 hover:bg-white/5"
+  class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-ink/15 px-5 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:border-ink/40 hover:bg-ink/5"
 >
   <svg
     aria-hidden="true"
@@ -30,7 +30,7 @@ const { email } = Astro.props;
   role="status"
   aria-live="polite"
   aria-atomic="true"
-  class="min-h-6 text-sm leading-6 sm:basis-full text-teal-200"
+  class="min-h-6 text-sm leading-6 sm:basis-full text-strong"
 ></p>
 <script>
   // One delegated listener also handles pages reached through Astro's router.
@@ -43,7 +43,6 @@ const { email } = Astro.props;
     const attempt = String(Number(button.dataset.attempt ?? 0) + 1);
     button.dataset.attempt = attempt;
     status.textContent = "";
-    status.classList.replace("text-rose-200", "text-teal-200");
     try {
       await navigator.clipboard.writeText(button.dataset.copyEmail!);
       if (!button.isConnected || button.dataset.attempt !== attempt) return;
@@ -56,7 +55,6 @@ const { email } = Astro.props;
       if (!button.isConnected || button.dataset.attempt !== attempt) return;
       status.textContent =
         "Não foi possível copiar. Selecione o endereço acima.";
-      status.classList.replace("text-teal-200", "text-rose-200");
     }
   });
 </script>
