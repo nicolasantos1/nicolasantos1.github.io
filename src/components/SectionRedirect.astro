@@ -1,0 +1,51 @@
+---
+import "../styles.css";
+
+interface Props {
+  heading: string;
+  destination: string;
+  fragments?: string[];
+}
+
+const { heading, destination, fragments = [] } = Astro.props;
+const canonical = new URL("/", Astro.site);
+const refresh = `0;url=${destination}`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{heading}</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={canonical} />
+    {fragments.length > 0 ? (
+      <>
+        <script define:vars={{ destination, fragments }}>
+          const url = new URL(destination, window.location.origin);
+          if (fragments.includes(window.location.hash)) {
+            url.hash = window.location.hash;
+          }
+          window.location.replace(url);
+        </script>
+        <noscript>
+          <meta http-equiv="refresh" content={refresh} />
+        </noscript>
+      </>
+    ) : (
+      <meta http-equiv="refresh" content={refresh} />
+    )}
+  </head>
+  <body>
+    <main class="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+      <h1 class="text-3xl font-semibold text-white">{heading}</h1>
+      <p class="mt-4 text-slate-300">
+        Esta seção agora faz parte da página inicial.
+      </p>
+      <a href={destination} class="mt-6 inline-flex rounded-sm text-teal-200">
+        Ir para {heading}
+      </a>
+    </main>
+  </body>
+</html>

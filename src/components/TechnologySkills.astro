@@ -1,0 +1,106 @@
+---
+import type { SvgComponent } from "astro/types";
+import HtmlIcon from "../assets/icons/html5.svg";
+import CssIcon from "../assets/icons/css3.svg";
+import JavaScriptIcon from "../assets/icons/javascript.svg";
+import TypeScriptIcon from "../assets/icons/typescript.svg";
+import ReactIcon from "../assets/icons/react.svg";
+import NextJsIcon from "../assets/icons/nextjs.svg";
+import TailwindIcon from "../assets/icons/tailwindcss.svg";
+import GoIcon from "../assets/icons/go.svg";
+import PythonIcon from "../assets/icons/python.svg";
+import FiberIcon from "../assets/icons/fiber.svg";
+import FastApiIcon from "../assets/icons/fastapi.svg";
+import SqliteIcon from "../assets/icons/sqlite.svg";
+import RestApiIcon from "../assets/icons/rest-api.svg";
+import JavaIcon from "../assets/icons/java.svg";
+import MysqlIcon from "../assets/icons/mysql.svg";
+import GitIcon from "../assets/icons/git.svg";
+import GithubIcon from "../assets/icons/github.svg";
+import DockerIcon from "../assets/icons/docker.svg";
+import CsharpIcon from "../assets/icons/csharp.svg";
+
+const skillGroups: {
+  title: string;
+  skills: {
+    name: string;
+    icon: SvgComponent;
+    iconClass?: string;
+    lightBackground?: boolean;
+  }[];
+  description?: string;
+}[] = [
+  {
+    title: "Frontend",
+    skills: [
+      { name: "HTML", icon: HtmlIcon },
+      { name: "CSS", icon: CssIcon },
+      { name: "JavaScript", icon: JavaScriptIcon },
+      { name: "TypeScript", icon: TypeScriptIcon },
+      { name: "React", icon: ReactIcon },
+      { name: "Next.js", icon: NextJsIcon, iconClass: "invert" },
+      { name: "Tailwind CSS", icon: TailwindIcon },
+    ],
+  },
+  {
+    title: "Backend e dados",
+    skills: [
+      { name: "Go", icon: GoIcon },
+      { name: "Python", icon: PythonIcon },
+      { name: "Fiber", icon: FiberIcon, lightBackground: true },
+      { name: "FastAPI", icon: FastApiIcon },
+      { name: "SQLite", icon: SqliteIcon, lightBackground: true },
+      { name: "APIs REST", icon: RestApiIcon },
+      { name: "Java", icon: JavaIcon, lightBackground: true },
+      { name: "MySQL", icon: MysqlIcon, lightBackground: true },
+    ],
+  },
+  {
+    title: "Ferramentas e jogos",
+    skills: [
+      { name: "Git", icon: GitIcon },
+      { name: "GitHub", icon: GithubIcon, iconClass: "invert" },
+      { name: "Docker", icon: DockerIcon },
+      { name: "C#", icon: CsharpIcon },
+    ],
+    description: "Usei C# em jogos e Tkinter em interfaces desktop.",
+  },
+];
+---
+
+<div class="mt-6 grid gap-6 md:grid-cols-3">
+  {skillGroups.map((group, index) => (
+    <div
+      class:list={[
+        "min-w-0",
+        { "md:border-l md:border-white/10 md:pl-5": index > 0 },
+      ]}
+    >
+      <h3 class="text-sm font-medium text-slate-400">{group.title}</h3>
+      <ul
+        class="mt-3 grid grid-cols-4 gap-x-2 gap-y-3 md:grid-cols-3 lg:grid-cols-4"
+        aria-label={`Tecnologias: ${group.title}`}
+      >
+        {group.skills.map(
+          ({ name, icon: Icon, iconClass, lightBackground }) => (
+            <li class="flex min-w-0 flex-col items-center gap-1.5 text-center text-[11px] leading-4 text-slate-300">
+              <span
+                aria-hidden="true"
+                class:list={[
+                  "flex size-8 items-center justify-center rounded-md",
+                  { "bg-slate-100": lightBackground },
+                ]}
+              >
+                <Icon class={iconClass} />
+              </span>
+              <span>{name}</span>
+            </li>
+          ),
+        )}
+      </ul>
+      {group.description && (
+        <p class="mt-3 text-xs leading-5 text-slate-500">{group.description}</p>
+      )}
+    </div>
+  ))}
+</div>

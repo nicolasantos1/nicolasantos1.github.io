@@ -38,25 +38,24 @@ Python e Makefile não são formatados pelo Prettier.
 
 ## Estrutura e publicação
 
-- `src/pages/`: início, sobre, projetos, contato e a rota de compatibilidade
-  `/formacao`, que encaminha para `/sobre#formacao`.
+- `src/pages/`: a home reúne apresentação, projetos em destaque, sobre,
+  tecnologias, formação e contato. `/projetos` reúne os detalhes de cada trabalho.
+- `/sobre`, `/formacao` e `/contato` encaminham para as seções da home.
 - `src/layouts/Layout.astro`: layout, metadados Open Graph/Twitter e transições de navegação.
 - `/404.html`: página de erro para o GitHub Pages.
-- `/sitemap.xml` e `/robots.txt`: descoberta das quatro páginas principais, sem indexar
-  a rota de compatibilidade ou a página de erro. Atualize a lista em
-  `src/pages/sitemap.xml.ts` ao adicionar uma página pública.
-- `src/components/`: cabeçalho, rodapé, projetos, cópia de e-mail e ícones.
+- `public/robots.txt`: permite que rastreadores acessem todo o site.
+- `src/components/`: cabeçalho, rodapé, projetos, cópia de e-mail e grade de tecnologias.
+- `src/assets/icons/`: SVGs locais da grade de tecnologias.
 - `src/data/projects.ts`: conteúdo compartilhado dos projetos.
 - `src/data/site.ts`: nome, e-mail, GitHub, currículo e crédito de desenvolvimento.
 - `src/styles.css`: Tailwind CSS 4 e estilos visuais preservados.
 - `public/`: imagens e currículo em PDF, copiados sem depender de serviços externos.
 - `legacy/`: versão histórica, fora do build.
 
-React renderiza o grid de ícones somente no build, sem enviar runtime React
-ao navegador. Menu móvel e cópia de e-mail usam scripts TypeScript leves; o
-ClientRouter do Astro mantém navegação, histórico e transições com suporte a
-movimento reduzido. As páginas e seus links também funcionam sem JavaScript;
-no celular, um fallback CSS mantém a navegação acessível.
+O Astro inclui os ícones da grade como SVGs no HTML. A cópia de e-mail usa
+TypeScript. O `ClientRouter` do Astro mantém navegação, histórico e transições
+com suporte a movimento reduzido. As páginas e os links também funcionam sem
+JavaScript.
 
 O workflow `.github/workflows/deploy.yml` instala com o `bun.lock` congelado,
 executa `make validate` e publica `dist/`. O site publicado é estático e não

@@ -2,6 +2,9 @@
 import { site } from "../data/site";
 import Layout from "../layouts/Layout.astro";
 import { featuredProjects } from "../data/projects";
+import ProfileSections from "../components/ProfileSections.astro";
+import ContactSection from "../components/ContactSection.astro";
+
 const [featured, ...otherProjects] = featuredProjects;
 ---
 
@@ -33,7 +36,7 @@ const [featured, ...otherProjects] = featuredProjects;
             Ver projetos
           </a>
           <a
-            href="/contato"
+            href="#contato"
             class="inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/5"
           >
             Contato
@@ -149,27 +152,7 @@ const [featured, ...otherProjects] = featuredProjects;
       </div>
     </section>
 
-    <section
-      aria-labelledby="trajectory-title"
-      class="border-t border-white/10 py-10 sm:py-12"
-    >
-      <h2 id="trajectory-title" class="section-kicker">
-        Conheça minha trajetória
-      </h2>
-      <a
-        href="/sobre"
-        class="group mt-6 flex flex-col justify-between gap-5 rounded-sm py-2 sm:flex-row sm:items-center"
-      >
-        <div>
-          <h3 class="text-xl font-semibold text-white">Além do código</h3>
-          <p class="mt-2 text-sm leading-7 text-slate-400">
-            Minha trajetória, competências e formação em um só lugar.
-          </p>
-        </div>
-        <span class="inline-flex shrink-0 items-center gap-2 text-sm text-teal-200">
-          Sobre mim <span aria-hidden="true">→</span>
-        </span>
-      </a>
-    </section>
+    <ProfileSections />
+    <ContactSection />
   </div>
 </Layout>
