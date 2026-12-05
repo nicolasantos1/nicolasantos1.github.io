@@ -1,0 +1,152 @@
+---
+import TechnologySkills from "./TechnologySkills.astro";
+
+const education = [
+  {
+    period: "2024 — 2026",
+    title: "Análise e Desenvolvimento de Sistemas",
+    place: "Universidade Presbiteriana Mackenzie · cursando",
+  },
+  {
+    period: "2021 — 2024",
+    title: "Técnico em Informática",
+    place: "Senac Aclimação · concluído",
+  },
+];
+
+const courses = [
+  "Fundamentos e lógica de programação · Fundação Bradesco",
+  "Excel, lógica de dados e visualização · Fundação Bradesco",
+  "JavaScript: lógica, DOM, funções e eventos · Curso em Vídeo",
+  "Banco de dados · Udemy",
+];
+---
+
+<section
+  id="sobre"
+  tabindex="-1"
+  aria-labelledby="about-title"
+  class="grid gap-8 border-t border-ink/10 py-10"
+>
+  <div>
+    <p class="section-kicker">Sobre mim</p>
+    <h2
+      id="about-title"
+      class="mt-4 text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
+    >
+      Um pouco sobre mim.
+    </h2>
+    <nav
+      aria-label="Seções sobre mim"
+      class="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm text-strong"
+    >
+      <a href="#competencias" class="rounded-sm transition hover:text-ink">
+        Competências
+      </a>
+      <a href="#formacao" class="rounded-sm transition hover:text-ink">
+        Formação e cursos
+      </a>
+    </nav>
+  </div>
+
+  <div>
+    <div class="space-y-5 text-lg leading-8 text-muted">
+      <p>
+        Comecei a programar porque queria criar jogos. Usei Construct 3 e depois
+        passei para Unity e C#, onde aprendi a trabalhar com lógica, mecânicas e
+        organização do código.
+      </p>
+      <p>
+        Hoje desenvolvo interfaces com React, Next.js e TypeScript, e APIs com
+        Go e Python.
+      </p>
+      <p>
+        Já trabalhei com cadastros, validação de dados, autenticação por token e
+        SQLite. Também escrevi testes automatizados e usei Docker para rodar as
+        APIs.
+      </p>
+      <p>
+        Também fiz integrações com APIs de localização e serviços de IA,
+        cuidando das requisições, das respostas e do tratamento de erros.
+      </p>
+    </div>
+    <p class="mt-8 border-t border-ink/10 pt-5 text-sm leading-6 text-subtle">
+      Na tecnologia desde <span class="text-strong">2021</span>
+    </p>
+  </div>
+</section>
+
+<section
+  id="competencias"
+  tabindex="-1"
+  aria-labelledby="skills-title"
+  class="scroll-mt-4 border-t border-ink/10 py-8 lg:py-10"
+>
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <h2
+      id="skills-title"
+      class="text-2xl font-semibold tracking-tight text-ink"
+    >
+      Tecnologias
+    </h2>
+    <a
+      href="/projetos"
+      class="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-strong transition hover:translate-x-1"
+    >
+      Ver projetos <span aria-hidden="true">→</span>
+    </a>
+  </div>
+  <TechnologySkills />
+  <p class="mt-5 border-t border-ink/10 pt-4 text-xs leading-6 text-subtle">
+    Testes, documentação e automação:{" "}
+    <span class="text-muted">
+      pytest · Vitest · Swagger/OpenAPI · GitHub Actions.
+    </span>
+  </p>
+</section>
+
+<section
+  id="formacao"
+  tabindex="-1"
+  aria-labelledby="education-title"
+  class="grid scroll-mt-4 gap-8 border-t border-ink/10 py-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12 lg:py-16"
+>
+  <div>
+    <p class="section-kicker">Formação</p>
+    <h2
+      id="education-title"
+      class="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
+    >
+      Minha formação e cursos.
+    </h2>
+  </div>
+  <div>
+    <ol aria-label="Formação acadêmica" class="border-l border-ink/10">
+      {education.map((item) => (
+        <li class="relative pb-8 pl-6 last:pb-0">
+          <span
+            aria-hidden="true"
+            class="absolute -left-[5px] top-2 size-2.5 rounded-full bg-ink ring-4 ring-background"
+          />
+          <p class="font-mono text-sm text-muted">{item.period}</p>
+          <h3 class="mt-2 text-xl font-semibold text-ink">{item.title}</h3>
+          <p class="mt-2 text-sm leading-6 text-subtle">{item.place}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-8 border-t border-ink/10 pt-6">
+      <h3 class="text-lg font-semibold text-ink">Cursos complementares</h3>
+      <ul aria-label="Cursos complementares" class="mt-4 space-y-3">
+        {courses.map((course) => (
+          <li class="flex items-start gap-3 text-sm leading-7 text-muted">
+            <span aria-hidden="true" class="text-muted">
+              ·
+            </span>
+            {course}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
